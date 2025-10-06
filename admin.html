@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Leaderboard</title>
+<style>
+  body { font-family: Arial; padding:20px; background:#222; color:#fff; }
+  table { border-collapse: collapse; width:100%; margin-top:20px; }
+  th, td { border:1px solid #fff; padding:8px; text-align:center; }
+  th { background: rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+<h1>Admin Leaderboard</h1>
+<table>
+  <thead>
+    <tr><th>Rank</th><th>Name</th><th>Time</th></tr>
+  </thead>
+  <tbody id="leaderboardBody"></tbody>
+</table>
+
+<script>
+async function loadLeaderboard() {
+  const res = await fetch('/leaderboard');
+  const data = await res.json();
+  const tbody = document.getElementById('leaderboardBody');
+  tbody.innerHTML = '';
+  data.forEach((p, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i+1}</td><td>${p.name}</td><td>${p.time}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// Load leaderboard every 3 seconds
+loadLeaderboard();
+setInterval(loadLeaderboard, 3000);
+</script>
+</body>
+</html>
